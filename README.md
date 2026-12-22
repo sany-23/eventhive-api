@@ -4,7 +4,7 @@ A scalable, modular RESTful backend for managing community events, ticket reserv
 
 ## 🔗 Submission Links
 
-- **Live Deployment URL:** ``
+- **Live Deployment URL:** [https://eventhive-api-sage.vercel.app/](https://eventhive-api-sage.vercel.app/)
 - **Interview Video Link:** ``
 
 ---
@@ -27,12 +27,14 @@ A scalable, modular RESTful backend for managing community events, ticket reserv
 ```text
 eventhive-api/
 ├── package.json
+├── package-lock.json
+├── README.md
 ├── tsconfig.json
-├── .env.example
-├── logger.txt                      # Request audit log output
+├── tsup.config.ts                  # tsup bundler configuration
+├── vercel.json                     # Vercel serverless routing & build config
 └── src/
     ├── app.ts                      # Express app & middleware pipeline
-    ├── server.ts                   # Server bootstrap & DB initialization
+    ├── server.ts                   # Server bootstrap, DB init & Vercel export
     ├── config/
     │   └── index.ts                # Environment variables loader
     ├── db/
@@ -50,18 +52,18 @@ eventhive-api/
     │   │   ├── auth.route.ts
     │   │   ├── auth.service.ts
     │   │   └── auth.validation.ts
-    │   ├── events/
-    │   │   ├── event.controller.ts
-    │   │   ├── event.interface.ts
-    │   │   ├── event.route.ts
-    │   │   ├── event.service.ts
-    │   │   └── event.validation.ts
-    │   └── bookings/
-    │       ├── booking.controller.ts
-    │       ├── booking.interface.ts
-    │       ├── booking.route.ts
-    │       ├── booking.service.ts
-    │       └── booking.validation.ts
+    │   ├── bookings/
+    │   │   ├── booking.controller.ts
+    │   │   ├── booking.interface.ts
+    │   │   ├── booking.route.ts
+    │   │   ├── booking.service.ts
+    │   │   └── booking.validation.ts
+    │   └── events/
+    │       ├── event.controller.ts
+    │       ├── event.interface.ts
+    │       ├── event.route.ts
+    │       ├── event.service.ts
+    │       └── event.validation.ts
     ├── types/
     │   └── index.ts                # Role & booking status constants/types
     └── utils/

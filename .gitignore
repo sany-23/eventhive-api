@@ -5,3 +5,4 @@ logger.txt
 .vscode/
 
 .vercel
+.env*
