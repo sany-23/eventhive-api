@@ -19,7 +19,7 @@ const startServer = async (): Promise<void> => {
 };
 
 const shutdown = async (signal: string): Promise<void> => {
-  console.log(`Received ${signal}. Shutting down gracefully...`);
+  console.log(`Received ${signal}. Shutting down server...`);
   if (server) {
     server.close(async () => {
       await pool.end();
