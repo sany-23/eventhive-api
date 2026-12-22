@@ -3,8 +3,9 @@ import { config } from "../config";
 
 const buildPoolConfig = (databaseUrl: string): PoolConfig => {
   const poolConfig: PoolConfig = {
-    connectionString: databaseUrl,
-  };
+  connectionString: databaseUrl,
+  max: process.env.VERCEL ? 5 : 10,
+};
 
   try {
     const parsedUrl = new URL(databaseUrl);

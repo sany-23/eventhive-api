@@ -2,7 +2,9 @@ import fs from "fs";
 import path from "path";
 import { NextFunction, Request, Response } from "express";
 
-const logFilePath = path.join(process.cwd(), "logger.txt");
+const logFilePath = process.env.VERCEL
+  ? path.join("/tmp", "logger.txt")
+  : path.join(process.cwd(), "logger.txt");
 
 export const logger = (req: Request, res: Response, next: NextFunction): void => {
   const startTime = Date.now();

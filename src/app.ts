@@ -7,12 +7,34 @@ import { bookingRoutes } from "./modules/bookings/booking.route";
 import { eventRoutes } from "./modules/events/event.route";
 import { AppError } from "./utils/AppError";
 import { sendResponse } from "./utils/sendResponse";
+import { initDB } from "./db";
 
 const app: Application = express();
 
 app.use(cors());
 app.use(express.json());
 app.use(logger);
+
+let dbInitPromise: Promise<void> | null = null;
+
+const ensureDBInitialized = (): Promise<void> => {
+  if (!dbInitPromise) {
+    dbInitPromise = initDB().catch((err) => {
+      dbInitPromise = null;
+      throw err;
+    });
+  }
+  return dbInitPromise;
+};
+
+app.use(async (_req: Request, _res: Response, next: NextFunction) => {
+  try {
+    await ensureDBInitialized();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.get("/", (_req: Request, res: Response) => {
   sendResponse(res, {
