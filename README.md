@@ -4,9 +4,11 @@ A scalable, modular RESTful backend for managing community events, ticket reserv
 
 ## 🔗 Submission Links
 
+- **Github Repo Link:** [https://github.com/sany-23/eventhive-api](https://github.com/sany-23/eventhive-api)
 - **Live Deployment URL:** [https://eventhive-api-sage.vercel.app/](https://eventhive-api-sage.vercel.app/)
-- **Interview Video Link:** ``
-
+- **Interview Video Links:**
+  - [Role-Based Authorization](https://drive.google.com/file/d/1gqPn5NzKedQ4ES-VvbHNm1FMw50FeEp-/view)
+  - [Database Connection Pooling](https://drive.google.com/file/d/1BzmUIHJPbGey9voXPpH-PdbZhhgBBa3N/view)
 ---
 
 ## 🛠️ Technology Stack
